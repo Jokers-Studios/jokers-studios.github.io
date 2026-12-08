@@ -1,0 +1,193 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Política de privacidad de Nitro Crash — Jokers Studio"><title>Política de privacidad de Nitro Crash | Jokers Studio</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Navegación principal"><a class="brand" href="index.html">JOKERS <span>STUDIO</span></a><div class="links"><a href="index.html">Inicio</a><a href="nitro-crash.html">Nitro Crash</a><a href="support.html">Soporte</a></div></nav></header><main class="wrap legal"><div class="eyebrow">Nitro Crash · Privacidad</div><h1>Política de privacidad</h1><p><strong>Última actualización:</strong> <code>8 de diciembre de 2026 (versión de prelanzamiento)</code>
+<strong>Aplicación:</strong> Nitro Crash (Android)
+<strong>Desarrollador / Responsable del tratamiento:</strong> Jokers Studio — <code>Sergio Gabriel Apostolo (persona física)</code>
+<strong>Correo de contacto y privacidad:</strong> <code>jokers.studio.arg@gmail.com</code>
+<strong>Domicilio / País de operación:</strong> <code>Argentina</code>
+<strong>Sitio web / soporte:</strong> <code>[https://jokers-studios.github.io/support.html](support.html)</code></p>
+<hr/>
+<h2>1. Introducción</h2>
+<p>Esta Política de Privacidad describe qué datos recopila, procesa, almacena y conserva la aplicación móvil <strong>Nitro Crash</strong>, desarrollada por <strong>Jokers Studio</strong>, con qué finalidad se tratan dichos datos, qué proveedores intervienen y cómo las personas usuarias pueden ejercer sus derechos, incluida la eliminación permanente de su cuenta y el alcance exacto de los registros seudonimizados retenidos por motivos antifraude y de integridad económica.</p>
+<hr/>
+<h2>2. Datos que recopilamos y procesamos según las funcionalidades reales del código</h2>
+<p>Nitro Crash procesa datos para las finalidades indicadas a continuación, incluidos los datos necesarios para autenticar cuentas, sincronizar el progreso del jugador, habilitar funciones sociales y clasificaciones opcionales, validar recompensas publicitarias y compras integradas cuando se activen en producción, y proteger la integridad del servicio contra fraude y abuso.</p>
+<h3>2.1. Cuenta y autenticación (Firebase Authentication)</h3>
+<p>Según el método de acceso elegido por el usuario:</p>
+<ul>
+<li><strong>Identificador único de usuario (<code>UID</code>)</strong> generado por Firebase Authentication.</li>
+<li><strong>Proveedor de autenticación:</strong> Invitado (sesión anónima), Correo electrónico y contraseña, o Google Sign-In (Credential Manager / Google Sign-In).</li>
+<li><strong>Correo electrónico:</strong> únicamente cuando el usuario se registra, inicia sesión o vincula su cuenta mediante Correo electrónico o Google.</li>
+<li><strong>Estado de sesión y marcas de tiempo de autenticación</strong> necesarias para mantener la sesión y validar reautenticaciones en acciones sensibles (como la eliminación de cuenta).</li>
+</ul>
+<h3>2.2. Perfil, progreso de juego y sincronización (Cloud Firestore)</h3>
+<p>Almacenados bajo la cuenta autenticada del usuario (<code>players/{uid}</code> y subcolecciones asociadas):</p>
+<ul>
+<li><strong>Nombre de piloto público único</strong> (<code>playerName</code>, <code>playerNameLower</code> y reserva en <code>usernames/{nombre_normalizado}</code>).</li>
+<li><strong>Código de jugador público</strong> (<code>playerId</code>, indexado en <code>playerCodeIndex/{codigo}</code> para facilitar la búsqueda manual de amigos).</li>
+<li><strong>Avatar seleccionado:</strong> referencia al avatar predefinido elegido entre los 15 avatares incluidos en la aplicación.</li>
+<li><strong>Progreso y estadísticas del juego:</strong> nivel, puntos de experiencia (<code>XP</code>), monedas virtuales, vehículos desbloqueados y equipado, récord de distancia elegible, cantidad de partidas, distancia acumulada, obstáculos esquivados, progreso de tutorial y estado de misiones diarias y semanales.</li>
+<li><strong>Historial operativo y sesiones de partida:</strong> registros técnicos de operaciones (<code>operations</code>), sesiones de partida (<code>matchSessions</code>), estado técnico de ejecución (<code>runtime</code>), auditoría offline (<code>offlineAudit</code>) e intenciones de recompensa publicitaria (<code>adRewardIntents</code>) empleados para sincronización confiable, prevención de duplicados e integridad económica.</li>
+</ul>
+<h3>2.3. Ubicación aproximada opcional (País y Provincia / Región)</h3>
+<ul>
+<li>Nitro Crash permite configurar de forma <strong>estrictamente opcional</strong> el país (<code>playerCountry</code>) y la provincia/región (<code>playerProvince</code>) del piloto, ya sea mediante selección manual o mediante el permiso de <strong>ubicación aproximada de Android (<code>ACCESS_COARSE_LOCATION</code>)</strong> si el usuario lo autoriza explícitamente.</li>
+<li><strong>No solicitamos ubicación GPS precisa (<code>ACCESS_FINE_LOCATION</code>) ni ubicación en segundo plano.</strong></li>
+<li>Las coordenadas obtenidas de manera puntual para la detección aproximada se resuelven únicamente a nivel de <strong>país y provincia/región administrativa</strong>; no almacenamos coordenadas GPS precisas ni historial de desplazamientos.</li>
+<li>El país y la provincia/región se utilizan exclusivamente para mostrar la bandera/región en el perfil y participar en las clasificaciones (rankings) por país y provincia/región.</li>
+</ul>
+<h3>2.4. Funciones sociales: Amigos, perfiles públicos, reportes y búsqueda por contacto individual (HMAC-SHA256)</h3>
+<ul>
+<li><strong>Perfil público (<code>publicProfiles/{uid}</code>):</strong> almacena una proyección mínima no económica del jugador (nombre de piloto, código público, avatar, nivel, país/región si fue configurado, bandera de visibilidad y contadores sociales) necesaria para mostrar perfiles en listas de amigos y clasificaciones.</li>
+<li><strong>Relaciones sociales y moderación:</strong> solicitudes de amistad entrantes/salientes, lista de amigos, lista de usuarios bloqueados y reportes de abuso/conducta (<code>players/{uid}/friends</code>, <code>friendRequests</code>, <code>blockedUsers</code>, y registros de moderación).</li>
+<li><strong>Clasificaciones / Puntuaciones (<code>leaderboardEntries/{uid}</code>):</strong> almacena la mejor puntuación autoritativa elegible (hasta el tope canónico de 250.000 metros), vehículo asociado, nombre público, avatar y país/región para rankings globales, locales y de amigos.</li>
+<li><strong>Búsqueda opcional de un amigo por contacto individual (Contact Picker + HMAC-SHA256):</strong><ul>
+<li>Nitro Crash <strong>NO solicita el permiso amplio <code>READ_CONTACTS</code></strong> ni carga ni almacena tu libreta de contactos completa.</li>
+<li>Cuando el usuario elige buscar a un amigo desde sus contactos, Android abre el <strong>Selector nativo de contactos del sistema (<code>ACTION_PICK</code>)</strong> para elegir manualmente <strong>un único contacto por vez</strong>.</li>
+<li>Si el contacto elegido contiene un correo electrónico, se envía únicamente para calcular en servidor un hash criptográfico con clave secreta (<strong>HMAC-SHA256</strong>) en memoria y compararlo contra <code>contactEmailHashes/{hash}</code> pertenecientes exclusivamente a usuarios que activaron de forma explícita y voluntaria la opción de ser encontrados por correo (<code>discoverableByEmailHash = true</code>).</li>
+<li><strong>No almacenamos el correo electrónico del contacto consultado</strong> ni creamos perfiles de personas que no utilizan Nitro Crash.</li>
+<li>Los usuarios que activen su propia descubribilidad por correo pueden desactivarla en cualquier momento, lo que elimina su hash de <code>contactEmailHashes</code>.</li>
+</ul>
+</li>
+</ul>
+<h3>2.5. Fotografía personal de perfil (Firebase Storage — actualmente desactivada)</h3>
+<ul>
+<li>En la versión V1.0 actual, la función <strong>«MI FOTO»</strong> se encuentra <strong>desactivada por defecto</strong> (<code>PERSONAL_PHOTO_UPLOADS_ENABLED = false</code>) y la aplicación no sube fotografías personales de perfil.</li>
+<li>Si el desarrollador habilita esta función en una versión futura, la selección utilizará el Selector de Fotos de Android (sin permisos amplios de almacenamiento), eliminará metadatos EXIF/GPS antes de la subida y almacenará el archivo bajo <code>profileAvatars/{uid}/avatar.jpg</code>.</li>
+</ul>
+<h3>2.6. Publicidad recompensada y gestión de consentimiento (Google AdMob y Google UMP)</h3>
+<ul>
+<li><strong>Estado actual de prelanzamiento:</strong> la aplicación integra los SDKs oficiales de <strong>Google Mobile Ads (AdMob)</strong> y <strong>Google User Messaging Platform (UMP)</strong> exclusivamente para anuncios recompensados voluntarios (duplicar monedas al finalizar una partida y misión diaria opcional de hasta 5 anuncios recompensados). Actualmente permanecen configurados únicamente con <strong>IDs oficiales de prueba de Google</strong> (<code>useTestAds = true</code>), sin anuncios comerciales reales activos.</li>
+<li><strong>Consentimiento (UMP):</strong> antes de emitir solicitudes publicitarias en regiones sujetas a normativa de privacidad (por ejemplo, EEE, Reino Unido o estados aplicables de EE. UU.), Google UMP presenta el formulario de consentimiento correspondiente. Cuando aplique por región, el usuario puede revisar o modificar su elección desde <strong>Configuración → «Privacidad publicitaria»</strong>.</li>
+<li><strong>Datos tratados al activarse anuncios reales en producción:</strong> el SDK de Google Mobile Ads podrá tratar el identificador de publicidad de Android (<code>AD_ID</code>), información técnica del dispositivo, dirección IP (para estimación de región/fraude), interacciones con anuncios y eventos de diagnóstico conforme a la elección de consentimiento del usuario y las bases legales aplicables.</li>
+<li><strong>Verificación del Lado del Servidor (SSV):</strong> para acreditar recompensas publicitarias de forma segura y evitar repeticiones fraudulentas, el servidor registra intenciones temporales (<code>adSsvIntents</code>) y transacciones verificadas (<code>adSsvTransactions</code>) con identificadores técnicos opacos (<code>transactionId</code>, <code>intentId</code>, <code>custom_data</code>).</li>
+</ul>
+<h3>2.7. Compras integradas en la aplicación (Google Play Billing)</h3>
+<ul>
+<li><strong>Estado actual de prelanzamiento:</strong> la arquitectura de compras integradas de paquetes de monedas mediante <strong>Google Play Billing</strong> está implementada en el cliente y el servidor, pero permanece <strong>deshabilitada para compras comerciales reales</strong> hasta la habilitación en producción por parte del desarrollador.</li>
+<li><strong>Datos tratados al activarse compras en producción:</strong><ul>
+<li>Nitro Crash <strong>no recibe ni almacena números de tarjeta de crédito ni datos bancarios</strong>; el pago es procesado íntegramente por Google Play.</li>
+<li>Para vincular de forma segura cada compra con la cuenta correcta y prevenir suplantación o acreditación duplicada, el servidor genera y confirma un identificador ofuscado (<code>obfuscatedAccountId</code> derivado mediante HMAC-SHA256) registrado en <code>billingAccountBindings</code>.</li>
+<li>Durante la verificación y consumo mediante Google Play Developer API v2, el servidor procesa identificadores de compra (<code>purchaseToken</code>, <code>orderId</code>, <code>productId</code>, estado de compra/consumo y estado de reembolso).</li>
+<li>En los registros permanentes (<code>billingPurchaseTokens</code>, <code>billingConsumptionLogs</code>, <code>billingRefundAdjustments</code>, <code>billingUnresolvedPurchases</code>) <strong>no se almacena el <code>purchaseToken</code> en texto plano</strong>, sino su huella criptográfica (<code>purchaseTokenHash</code> SHA-256) y <code>orderId</code>.</li>
+<li>Si el consumo de una compra queda pendiente por un fallo transitorio de red o cierre de la app, el servidor almacena temporalmente el token <strong>cifrado mediante AES-256-GCM</strong> en <code>billingPendingConsumptions</code> con el único fin de completar el consumo y evitar reembolsos involuntarios de Google Play; el texto cifrado se elimina inmediatamente al completarse el consumo o al vencimiento del plazo operativo máximo de recuperación.</li>
+</ul>
+</li>
+</ul>
+<h3>2.8. Datos técnicos de dispositivo, prevención de fraude e integridad</h3>
+<ul>
+<li><strong>Identificador técnico de dispositivo de aplicación (<code>deviceId</code>):</strong> generado localmente por la aplicación para gestionar sincronización multidispositivo, idempotencia y control de sesiones.</li>
+<li><strong>Preferencias locales del dispositivo:</strong> idioma seleccionado, configuración de audio/música/efectos (<code>SFX</code>) y vibración/háptico.</li>
+<li><strong>Integridad y prevención de fraude:</strong> infraestructura de <strong>Firebase App Check</strong> y <strong>Google Play Integrity</strong>, controles de frecuencia, validación autoritativa de sesiones de partida, recibos inmutables de operaciones, anti-replay de SSV y auditoría de compras/reembolsos (incluidas notificaciones RTDN y sincronización de <code>voidedpurchases</code>).</li>
+</ul>
+<hr/>
+<h2>3. Datos que NO recopilamos</h2>
+<ul>
+<li>No recopilamos ubicación GPS precisa (<code>ACCESS_FINE_LOCATION</code>) ni ubicación en segundo plano.</li>
+<li>No accedemos ni subimos tu lista completa de contactos (<code>READ_CONTACTS</code>).</li>
+<li>No accedemos a micrófono, cámara, SMS, registro de llamadas ni archivos generales del dispositivo.</li>
+<li>No almacenamos datos de tarjetas bancarias ni medios de pago.</li>
+<li>No vendemos datos personales a terceros.</li>
+</ul>
+<hr/>
+<h2>4. Proveedores de servicios (Encargados del tratamiento)</h2>
+<p>Nitro Crash utiliza servicios de infraestructura de <strong>Google LLC</strong>:</p>
+<ul>
+<li><strong>Firebase Authentication</strong> (gestión de identidad y sesiones).</li>
+<li><strong>Cloud Firestore</strong> (almacenamiento y sincronización de perfiles, progreso, datos sociales, clasificaciones y registros operativos).</li>
+<li><strong>Firebase Cloud Functions / Cloud Run / Cloud Scheduler / Secret Manager / Pub/Sub</strong> (lógica autoritativa de partidas, economía, funciones sociales, rankings, verificación SSV de anuncios, verificación/recuperación de compras Google Play Billing y eliminación de cuenta).</li>
+<li><strong>Firebase Storage</strong> (reservado únicamente si «MI FOTO» se habilita en el futuro).</li>
+<li><strong>Firebase App Check / Google Play Integrity</strong> (prevención de fraude e integridad de aplicación).</li>
+<li><strong>Google Play Billing</strong> (gestión de pagos y compras integradas cuando se activen en producción).</li>
+<li><strong>Google Mobile Ads (AdMob) y Google UMP</strong> (anuncios recompensados voluntarios y gestión de consentimiento publicitario; actualmente en modo prueba).</li>
+</ul>
+<hr/>
+<p>Los proveedores pueden procesar datos fuera de Argentina, de acuerdo con sus condiciones y las garantías aplicables. Consultá la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a> y <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo Google utiliza información de sitios y aplicaciones asociados</a>. Si se habilita Google Analytics, podrá procesar eventos de uso, identificadores y datos técnicos para medir la actividad y los ingresos publicitarios conforme a la configuración y consentimiento aplicables. El sitio web está alojado en GitHub Pages; GitHub puede procesar datos técnicos de acceso para prestar y proteger el servicio. Consultá su <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>. El sitio no incorpora rastreadores publicitarios propios.</p>
+<h2>5. Conservación, eliminación de cuenta y datos seudonimizados retenidos</h2>
+<p>Conservamos los datos activos de tu cuenta mientras la mantengas abierta para preservar tu progreso y acceso multidispositivo.</p>
+<h3>5.1. Cómo solicitar la eliminación de tu cuenta y datos</h3>
+<ol>
+<li><strong>Desde la aplicación:</strong> ingresá a <strong>Configuración → «Eliminar mi cuenta»</strong> y completá la confirmación explícita en dos pasos (y la reautenticación de seguridad cuando Firebase lo requiera).</li>
+<li><strong>Desde la web oficial (sin necesidad de reinstalar la app):</strong> <code>[Solicitar eliminación de cuenta](delete-account.html)</code>.</li>
+</ol>
+<h3>5.2. Datos que se eliminan de forma permanente</h3>
+<p>Al completarse la eliminación autoritativa de la cuenta se borran de forma permanente:</p>
+<ul>
+<li>La cuenta y credenciales en <strong>Firebase Authentication</strong>.</li>
+<li>El perfil principal (<code>players/{uid}</code>) y todas sus subcolecciones (<code>operations</code>, <code>matchSessions</code>, <code>runtime</code>, <code>offlineAudit</code>, <code>adRewardIntents</code>, <code>friends</code>, <code>friendRequests</code>, <code>blockedUsers</code>, etc.).</li>
+<li>El perfil público (<code>publicProfiles/{uid}</code>), el índice de código de jugador (<code>playerCodeIndex/{codigo}</code>), el hash de descubribilidad por correo (<code>contactEmailHashes/{hash}</code>) y la entrada en clasificaciones (<code>leaderboardEntries/{uid}</code>).</li>
+<li>La reserva de nombre de piloto (<code>usernames/{nombre_normalizado}</code>).</li>
+<li>Los mapeos temporales de intención publicitaria (<code>adSsvIntents</code>) vinculados a la cuenta.</li>
+<li>La fotografía personal en Firebase Storage (<code>profileAvatars/{uid}/avatar.jpg</code>), si existiera.</li>
+<li>Los datos y cachés locales del UID eliminado en el dispositivo (cuando la eliminación se ejecuta desde la aplicación).</li>
+</ul>
+<h3>5.3. Registros seudonimizados conservados tras la eliminación (NO son datos anónimos)</h3>
+<blockquote>
+<p><strong>Transparencia importante:</strong> ciertos registros técnicos y económicos <strong>no pueden borrarse por completo de inmediato</strong> sin abrir vectores de fraude (reutilización de recibos de anuncios o compras) o incumplir obligaciones fiscales/contables y resolución de pagos pendientes. En estos casos eliminamos o sustituimos los identificadores directos de la cuenta (<code>uid</code>, <code>email</code>, nombre) por identificadores técnicos seudonimizados (<code>deletedAccountHash</code> / <code>accountDeleted: true</code>), lo que constituye <strong>seudonimización</strong> (y <strong>NO</strong> anonimización irreversible absoluta en sentido jurídico estricto):</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Registro / Colección</th>
+<th>Qué se conserva (seudonimizado)</th>
+<th>Finalidad estricta</th>
+<th>Plazo de retención</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adSsvTransactions</code></td>
+<td>Identificador técnico de transacción SSV (<code>transactionId</code>), estado, marca temporal, <code>uid: null</code>, <code>deletedAccountHash</code>, <code>accountDeleted: true</code></td>
+<td>Protección anti-replay y antifraude para impedir la reutilización de recompensas publicitarias ya acreditadas</td>
+<td><code>Mientras sea necesario para prevenir la reutilización de transacciones; sin plazo fijo verificado en esta versión.</code></td>
+</tr>
+<tr>
+<td><code>billingPurchaseTokens</code>, <code>billingConsumptionLogs</code>, <code>billingRefundAdjustments</code>, <code>billingUnresolvedPurchases</code></td>
+<td>Hash criptográfico del token (<code>purchaseTokenHash</code>), <code>orderId</code>, <code>productId</code>, estado de compra/consumo/reembolso, <code>uid: null</code>, <code>deletedAccountHash</code>, <code>accountDeleted: true</code></td>
+<td>Prevención de doble acreditación (anti-replay), auditoría de reembolsos y cumplimiento de obligaciones contables/fiscales de compras integradas</td>
+<td><code>Durante el período exigido por obligaciones legales y resolución de compras, reembolsos o fraude; sin plazo fijo verificado en esta versión.</code></td>
+</tr>
+<tr>
+<td><code>billingAccountBindings</code></td>
+<td>Registro desactivado/marcado como cuenta eliminada sin perfil activo</td>
+<td>Impedir la reasignación de compras previas de la cuenta eliminada a otro usuario</td>
+<td><code>Mientras sea necesario para impedir la reasignación fraudulenta; sin plazo fijo verificado.</code></td>
+</tr>
+<tr>
+<td><code>billingPendingConsumptions</code> (solo si existía una compra pagada con consumo pendiente al borrar la cuenta)</td>
+<td>Referencia técnica mínima y token cifrado AES-256-GCM <strong>sin UID en texto plano</strong>, únicamente hasta completar el consumo o vencer el plazo de Google Play (72 h); luego se borra el texto cifrado</td>
+<td>Resolver el consumo de una compra legítimamente pagada antes del cierre de la cuenta y evitar inconsistencias con Google Play</td>
+<td>Hasta confirmación de consumo o máximo 72 horas para el texto cifrado</td>
+</tr>
+<tr>
+<td><code>deletedAccounts/{uid}</code></td>
+<td>Estado mínimo de borrado asociado al identificador de cuenta (<code>status</code>, pasos completados, marcas de tiempo)</td>
+<td>Impedir la recreación fraudulenta de la cuenta eliminada y permitir reanudar de forma segura un borrado paginado interrumpido</td>
+<td><code>Mientras sea necesario para finalizar el borrado e impedir recreación fraudulenta; sin plazo fijo verificado.</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>La función de eliminación está desplegada; su funcionamiento de extremo a extremo debe verificarse antes de la distribución comercial.</p>
+<hr/>
+<h2>6. Privacidad de menores</h2>
+<p><code>La clasificación de audiencia y las edades admitidas se definirán antes de la distribución comercial. Los menores no deben proporcionar datos personales sin la autorización que corresponda conforme a la normativa aplicable.</code></p>
+<p>Si sos madre, padre o tutor y creés que un menor proporcionó datos personales sin la autorización legal requerida, contactanos en <code>jokers.studio.arg@gmail.com</code> para gestionar la eliminación correspondiente.</p>
+<hr/>
+<h2>7. Seguridad de la información</h2>
+<p>Aplicamos medidas técnicas de seguridad acordes a la arquitectura del juego:</p>
+<ul>
+<li>Cifrado en tránsito mediante <strong>HTTPS/TLS</strong> en todas las comunicaciones con Firebase, Google Play y AdMob.</li>
+<li>Reglas de seguridad de Firestore y Storage con aislamiento estricto por <code>UID</code> y denegación de acceso directo desde el cliente a colecciones exclusivas de servidor.</li>
+<li>Cifrado <strong>AES-256-GCM</strong> para tokens de recuperación transitoria de consumo y <strong>HMAC-SHA256</strong> con secretos gestionados en servidor (sin secretos públicos de respaldo en producción).</li>
+<li>Validación transaccional, protección contra cuentas eliminadas, control de idempotencia y integración de Firebase App Check / Play Integrity (registro y exigencia de verificación pendientes en prelanzamiento).</li>
+</ul>
+<hr/>
+<h2>8. Derechos del usuario y contacto</h2>
+<p>Conforme a la normativa aplicable en tu jurisdicción, podés solicitar acceso, rectificación, oposición, limitación o eliminación de tus datos personales escribiendo a:</p>
+<ul>
+<li><strong>Correo electrónico:</strong> <code>jokers.studio.arg@gmail.com</code></li>
+<li><strong>Sitio web / soporte:</strong> <code>[https://jokers-studios.github.io/support.html](support.html)</code></li>
+</ul>
+<hr/>
+<h2>9. Cambios a esta Política de Privacidad</h2>
+<p>Podemos actualizar esta Política de Privacidad para reflejar cambios técnicos, funcionales o legales (por ejemplo, la activación comercial de anuncios recompensados, compras integradas o nuevas funciones). Cualquier actualización será publicada en <code>[esta página](privacy-policy.html)</code> indicando la nueva fecha de entrada en vigor.</p>
+<hr/>
+</main><footer><div><div class="links"><a href="privacy-policy.html">Privacidad</a><a href="terms.html">Términos</a><a href="delete-account.html">Eliminar cuenta</a><a href="support.html">Contacto</a></div><p>© 2026 Jokers Studio · Argentina · <a href="mailto:jokers.studio.arg@gmail.com">jokers.studio.arg@gmail.com</a></p></div></footer></body></html>
