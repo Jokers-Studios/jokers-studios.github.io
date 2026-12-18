@@ -1,15 +1,15 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Política de privacidad de Nitro Crash — Jokers Studio"><title>Política de privacidad de Nitro Crash | Jokers Studio</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Navegación principal"><a class="brand" href="index.html">JOKERS <span>STUDIO</span></a><div class="links"><a href="index.html">Inicio</a><a href="nitro-crash.html">Nitro Crash</a><a href="support.html">Soporte</a></div></nav></header><main class="wrap legal"><div class="eyebrow">Nitro Crash · Privacidad</div><h1>Política de privacidad</h1><p><strong>Última actualización:</strong> <code>8 de diciembre de 2026 (versión de prelanzamiento)</code>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Política de privacidad de Nitro Crash — Jokers Studio"><title>Política de privacidad de Nitro Crash | Jokers Studio</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Navegación principal"><a class="brand" href="index.html">JOKERS <span>STUDIO</span></a><div class="links"><a href="index.html">Inicio</a><a href="nitro-crash.html">Nitro Crash</a><a href="support.html">Soporte</a></div></nav></header><main class="wrap legal"><div class="eyebrow">Nitro Crash · Privacidad</div><h1>Política de privacidad</h1><p><strong>Última actualización:</strong> <code>18 de diciembre de 2026 (versión de prelanzamiento)</code>
 <strong>Aplicación:</strong> Nitro Crash (Android)
 <strong>Desarrollador / Responsable del tratamiento:</strong> Jokers Studio — <code>Sergio Gabriel Apostolo (persona física)</code>
 <strong>Correo de contacto y privacidad:</strong> <code>jokers.studio.arg@gmail.com</code>
 <strong>Domicilio / País de operación:</strong> <code>Argentina</code>
-<strong>Sitio web / soporte:</strong> <code>[https://jokers-studios.github.io/support.html](support.html)</code></p>
+<strong>Sitio web / soporte:</strong> <a href="support.html">https://jokers-studios.github.io/support.html</a></p>
 <hr/>
 <h2>1. Introducción</h2>
 <p>Esta Política de Privacidad describe qué datos recopila, procesa, almacena y conserva la aplicación móvil <strong>Nitro Crash</strong>, desarrollada por <strong>Jokers Studio</strong>, con qué finalidad se tratan dichos datos, qué proveedores intervienen y cómo las personas usuarias pueden ejercer sus derechos, incluida la eliminación permanente de su cuenta y el alcance exacto de los registros seudonimizados retenidos por motivos antifraude y de integridad económica.</p>
 <hr/>
 <h2>2. Datos que recopilamos y procesamos según las funcionalidades reales del código</h2>
-<p>Nitro Crash procesa datos para las finalidades indicadas a continuación, incluidos los datos necesarios para autenticar cuentas, sincronizar el progreso del jugador, habilitar funciones sociales y clasificaciones opcionales, validar recompensas publicitarias y compras integradas cuando se activen en producción, y proteger la integridad del servicio contra fraude y abuso.</p>
+<p>Nitro Crash procesa datos para las finalidades indicadas a continuación, incluidos los datos necesarios para autenticar cuentas, sincronizar el progreso del jugador, habilitar funciones sociales y clasificaciones opcionales, validar las recompensas publicitarias y, cuando se habiliten, las compras integradas, y proteger la integridad del servicio contra fraude y abuso.</p>
 <h3>2.1. Cuenta y autenticación (Firebase Authentication)</h3>
 <p>Según el método de acceso elegido por el usuario:</p>
 <ul>
@@ -39,6 +39,8 @@
 <li><strong>Perfil público (<code>publicProfiles/{uid}</code>):</strong> almacena una proyección mínima no económica del jugador (nombre de piloto, código público, avatar, nivel, país/región si fue configurado, bandera de visibilidad y contadores sociales) necesaria para mostrar perfiles en listas de amigos y clasificaciones.</li>
 <li><strong>Relaciones sociales y moderación:</strong> solicitudes de amistad entrantes/salientes, lista de amigos, lista de usuarios bloqueados y reportes de abuso/conducta (<code>players/{uid}/friends</code>, <code>friendRequests</code>, <code>blockedUsers</code>, y registros de moderación).</li>
 <li><strong>Clasificaciones / Puntuaciones (<code>leaderboardEntries/{uid}</code>):</strong> almacena la mejor puntuación autoritativa elegible (hasta el tope canónico de 250.000 metros), vehículo asociado, nombre público, avatar y país/región para rankings globales, locales y de amigos.</li>
+<li><strong>Alias público y aceptación de normas (UGC):</strong> al habilitarse las funciones actualizadas de moderación, el alias libre se muestra públicamente únicamente después de la aceptación expresa de las <a href="terms.html#nitro-crash-terms-ugc-billing">Normas de conducta y alias públicos, versión 2026-12-v1</a>. El servidor registra el estado y la versión aceptada, fecha de aceptación, referencia a los términos y estado de moderación en <code>players/{uid}/runtime/ugcCompliance</code>. Si no aceptás las normas vigentes o tu alias se oculta por moderación, se muestra una etiqueta neutra.</li>
+<li><strong>Denuncias y revisión de alias:</strong> los reportes se conservan de forma privada en <code>moderationReports</code> para su revisión manual por el personal autorizado de Jokers Studio. Pueden contener identificadores de las cuentas del denunciante y del denunciado, códigos públicos, alias mostrado, categoría predefinida, sección del juego desde la que se denunció, fechas, estado y registros de las acciones de moderación. No son públicos ni están disponibles para otros jugadores. Una denuncia no modifica automáticamente la economía o el progreso del jugador. Consultá el apartado 5.3 para conocer la conservación de estos registros y su tratamiento al eliminar una cuenta.</li>
 <li><strong>Búsqueda opcional de un amigo por contacto individual (Contact Picker + HMAC-SHA256):</strong><ul>
 <li>Nitro Crash <strong>NO solicita el permiso amplio <code>READ_CONTACTS</code></strong> ni carga ni almacena tu libreta de contactos completa.</li>
 <li>Cuando el usuario elige buscar a un amigo desde sus contactos, Android abre el <strong>Selector nativo de contactos del sistema (<code>ACTION_PICK</code>)</strong> para elegir manualmente <strong>un único contacto por vez</strong>.</li>
@@ -55,9 +57,9 @@
 </ul>
 <h3>2.6. Publicidad recompensada y gestión de consentimiento (Google AdMob y Google UMP)</h3>
 <ul>
-<li><strong>Estado actual de prelanzamiento:</strong> la aplicación integra los SDKs oficiales de <strong>Google Mobile Ads (AdMob)</strong> y <strong>Google User Messaging Platform (UMP)</strong> exclusivamente para anuncios recompensados voluntarios (duplicar monedas al finalizar una partida y misión diaria opcional de hasta 5 anuncios recompensados). Actualmente permanecen configurados únicamente con <strong>IDs oficiales de prueba de Google</strong> (<code>useTestAds = true</code>), sin anuncios comerciales reales activos.</li>
+<li><strong>Publicidad recompensada:</strong> la aplicación integra los SDKs oficiales de <strong>Google Mobile Ads (AdMob)</strong> y <strong>Google User Messaging Platform (UMP)</strong> para anuncios recompensados voluntarios (duplicar monedas al finalizar una partida y misión diaria opcional de hasta 5 anuncios recompensados). Nitro Crash utiliza configuración publicitaria comercial en las compilaciones de distribución y anuncios de prueba en compilaciones de desarrollo o dispositivos registrados para pruebas. La presentación efectiva de anuncios depende de su disponibilidad, configuración, consentimiento aplicable y validación de recompensas. No es obligatorio ver anuncios para jugar.</li>
 <li><strong>Consentimiento (UMP):</strong> antes de emitir solicitudes publicitarias en regiones sujetas a normativa de privacidad (por ejemplo, EEE, Reino Unido o estados aplicables de EE. UU.), Google UMP presenta el formulario de consentimiento correspondiente. Cuando aplique por región, el usuario puede revisar o modificar su elección desde <strong>Configuración → «Privacidad publicitaria»</strong>.</li>
-<li><strong>Datos tratados al activarse anuncios reales en producción:</strong> el SDK de Google Mobile Ads podrá tratar el identificador de publicidad de Android (<code>AD_ID</code>), información técnica del dispositivo, dirección IP (para estimación de región/fraude), interacciones con anuncios y eventos de diagnóstico conforme a la elección de consentimiento del usuario y las bases legales aplicables.</li>
+<li><strong>Datos tratados en solicitudes y anuncios:</strong> el SDK de Google Mobile Ads puede recopilar y compartir con Google el identificador de publicidad de Android (<code>AD_ID</code>), el identificador del conjunto de aplicaciones del dispositivo (App Set ID) y, cuando corresponda, otros identificadores del dispositivo o de cuentas, información técnica del dispositivo, dirección IP (para estimación de región/fraude), interacciones con anuncios y con la aplicación, y eventos de diagnóstico para prestar servicios publicitarios, medir su rendimiento, gestionar la personalización cuando corresponda, y prevenir fraude. El tratamiento se realiza conforme a la configuración, las elecciones de privacidad del usuario y las bases legales aplicables. Consultá también <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo Google utiliza información de sitios y aplicaciones asociados</a>.</li>
 <li><strong>Verificación del Lado del Servidor (SSV):</strong> para acreditar recompensas publicitarias de forma segura y evitar repeticiones fraudulentas, el servidor registra intenciones temporales (<code>adSsvIntents</code>) y transacciones verificadas (<code>adSsvTransactions</code>) con identificadores técnicos opacos (<code>transactionId</code>, <code>intentId</code>, <code>custom_data</code>).</li>
 </ul>
 <h3>2.7. Compras integradas en la aplicación (Google Play Billing)</h3>
@@ -97,7 +99,7 @@
 <li><strong>Firebase Storage</strong> (reservado únicamente si «MI FOTO» se habilita en el futuro).</li>
 <li><strong>Firebase App Check / Google Play Integrity</strong> (prevención de fraude e integridad de aplicación).</li>
 <li><strong>Google Play Billing</strong> (gestión de pagos y compras integradas cuando se activen en producción).</li>
-<li><strong>Google Mobile Ads (AdMob) y Google UMP</strong> (anuncios recompensados voluntarios y gestión de consentimiento publicitario; actualmente en modo prueba).</li>
+<li><strong>Google Mobile Ads (AdMob) y Google UMP</strong> (anuncios recompensados voluntarios, medición publicitaria, prevención de fraude y gestión de consentimiento).</li>
 </ul>
 <hr/>
 <p>Los proveedores pueden procesar datos fuera de Argentina, de acuerdo con sus condiciones y las garantías aplicables. Consultá la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a> y <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo Google utiliza información de sitios y aplicaciones asociados</a>. Si se habilita Google Analytics, podrá procesar eventos de uso, identificadores y datos técnicos para medir la actividad y los ingresos publicitarios conforme a la configuración y consentimiento aplicables. El sitio web está alojado en GitHub Pages; GitHub puede procesar datos técnicos de acceso para prestar y proteger el servicio. Consultá su <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>. El sitio no incorpora rastreadores publicitarios propios.</p>
@@ -106,7 +108,7 @@
 <h3>5.1. Cómo solicitar la eliminación de tu cuenta y datos</h3>
 <ol>
 <li><strong>Desde la aplicación:</strong> ingresá a <strong>Configuración → «Eliminar mi cuenta»</strong> y completá la confirmación explícita en dos pasos (y la reautenticación de seguridad cuando Firebase lo requiera).</li>
-<li><strong>Desde la web oficial (sin necesidad de reinstalar la app):</strong> <code>[Solicitar eliminación de cuenta](delete-account.html)</code>.</li>
+<li><strong>Desde la web oficial (sin necesidad de reinstalar la app):</strong> <a href="delete-account.html">Solicitar eliminación de cuenta</a>.</li>
 </ol>
 <h3>5.2. Datos que se eliminan de forma permanente</h3>
 <p>Al completarse la eliminación autoritativa de la cuenta se borran de forma permanente:</p>
@@ -116,12 +118,13 @@
 <li>El perfil público (<code>publicProfiles/{uid}</code>), el índice de código de jugador (<code>playerCodeIndex/{codigo}</code>), el hash de descubribilidad por correo (<code>contactEmailHashes/{hash}</code>) y la entrada en clasificaciones (<code>leaderboardEntries/{uid}</code>).</li>
 <li>La reserva de nombre de piloto (<code>usernames/{nombre_normalizado}</code>).</li>
 <li>Los mapeos temporales de intención publicitaria (<code>adSsvIntents</code>) vinculados a la cuenta.</li>
+<li>El registro de aceptación de normas y las preferencias de moderación vinculadas al perfil, y las autorizaciones transitorias de compra (<code>billingCheckoutAuthorizations</code>), cuando existan.</li>
 <li>La fotografía personal en Firebase Storage (<code>profileAvatars/{uid}/avatar.jpg</code>), si existiera.</li>
 <li>Los datos y cachés locales del UID eliminado en el dispositivo (cuando la eliminación se ejecuta desde la aplicación).</li>
 </ul>
 <h3>5.3. Registros seudonimizados conservados tras la eliminación (NO son datos anónimos)</h3>
 <blockquote>
-<p><strong>Transparencia importante:</strong> ciertos registros técnicos y económicos <strong>no pueden borrarse por completo de inmediato</strong> sin abrir vectores de fraude (reutilización de recibos de anuncios o compras) o incumplir obligaciones fiscales/contables y resolución de pagos pendientes. En estos casos eliminamos o sustituimos los identificadores directos de la cuenta (<code>uid</code>, <code>email</code>, nombre) por identificadores técnicos seudonimizados (<code>deletedAccountHash</code> / <code>accountDeleted: true</code>), lo que constituye <strong>seudonimización</strong> (y <strong>NO</strong> anonimización irreversible absoluta en sentido jurídico estricto):</p>
+<p><strong>Transparencia importante:</strong> ciertos registros técnicos, económicos y de moderación <strong>no pueden borrarse por completo de inmediato</strong> sin abrir vectores de fraude (reutilización de recibos de anuncios o compras), impedir la revisión de abusos o incumplir obligaciones fiscales/contables y resolución de pagos pendientes. En los registros correspondientes eliminamos o sustituimos los identificadores directos de la cuenta (<code>uid</code>, <code>email</code>, nombre) por identificadores técnicos seudonimizados (<code>deletedAccountHash</code> / <code>accountDeleted: true</code>), lo que constituye <strong>seudonimización</strong> (y <strong>NO</strong> anonimización irreversible absoluta en sentido jurídico estricto):</p>
 </blockquote>
 <div class="table-wrap"><table>
 <thead>
@@ -158,6 +161,12 @@
 <td>Hasta confirmación de consumo o máximo 72 horas para el texto cifrado</td>
 </tr>
 <tr>
+<td><code>moderationReports</code></td>
+<td>Se sustituyen los identificadores directos de la cuenta eliminada por su hash seudonimizado; si era la cuenta denunciada, también se oculta el alias original y se cierran las denuncias activas sobre esa cuenta. Se conservan la categoría, el estado y el historial mínimo de revisión. Si la otra parte mantiene su cuenta, pueden conservarse los datos de esa parte para resolver la denuncia.</td>
+<td>Revisión de abusos, seguridad de jugadores, resolución de denuncias y auditoría de moderación.</td>
+<td>180 días desde la creación de la denuncia (para registros antiguos que carezcan de fecha de expiración, desde la operación de seudonimización). Al vencer este plazo, los registros cerrados son elegibles para eliminación mediante revisión y purga manual. Los reportes abiertos o en revisión se conservan hasta concluir la revisión y luego son elegibles para purga cuando haya vencido el plazo. No existe borrado automático al cumplirse el día 180.</td>
+</tr>
+<tr>
 <td><code>deletedAccounts/{uid}</code></td>
 <td>Estado mínimo de borrado asociado al identificador de cuenta (<code>status</code>, pasos completados, marcas de tiempo)</td>
 <td>Impedir la recreación fraudulenta de la cuenta eliminada y permitir reanudar de forma segura un borrado paginado interrumpido</td>
@@ -165,7 +174,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>La función de eliminación está desplegada; su funcionamiento de extremo a extremo debe verificarse antes de la distribución comercial.</p>
+<p>La función general de eliminación de cuenta está desplegada. Las funciones actualizadas de consentimiento, moderación y seudonimización de reportes se activarán junto con las normas vigentes de alias; su despliegue y funcionamiento de extremo a extremo se verificarán antes de la distribución comercial. Los plazos de conservación de registros económicos y antifraude que no tienen vencimiento fijo deben revisarse según su finalidad y las obligaciones aplicables.</p>
 <hr/>
 <h2>6. Privacidad de menores</h2>
 <p><code>La clasificación de audiencia y las edades admitidas se definirán antes de la distribución comercial. Los menores no deben proporcionar datos personales sin la autorización que corresponda conforme a la normativa aplicable.</code></p>
@@ -184,10 +193,10 @@
 <p>Conforme a la normativa aplicable en tu jurisdicción, podés solicitar acceso, rectificación, oposición, limitación o eliminación de tus datos personales escribiendo a:</p>
 <ul>
 <li><strong>Correo electrónico:</strong> <code>jokers.studio.arg@gmail.com</code></li>
-<li><strong>Sitio web / soporte:</strong> <code>[https://jokers-studios.github.io/support.html](support.html)</code></li>
+<li><strong>Sitio web / soporte:</strong> <a href="support.html">https://jokers-studios.github.io/support.html</a></li>
 </ul>
 <hr/>
 <h2>9. Cambios a esta Política de Privacidad</h2>
-<p>Podemos actualizar esta Política de Privacidad para reflejar cambios técnicos, funcionales o legales (por ejemplo, la activación comercial de anuncios recompensados, compras integradas o nuevas funciones). Cualquier actualización será publicada en <code>[esta página](privacy-policy.html)</code> indicando la nueva fecha de entrada en vigor.</p>
+<p>Podemos actualizar esta Política de Privacidad para reflejar cambios técnicos, funcionales o legales (por ejemplo, la activación comercial de anuncios recompensados, compras integradas o nuevas funciones). Cualquier actualización será publicada en <a href="privacy-policy.html">esta página</a> indicando la nueva fecha de entrada en vigor.</p>
 <hr/>
 </main><footer><div><div class="links"><a href="privacy-policy.html">Privacidad</a><a href="terms.html">Términos</a><a href="delete-account.html">Eliminar cuenta</a><a href="support.html">Contacto</a></div><p>© 2026 Jokers Studio · Argentina · <a href="mailto:jokers.studio.arg@gmail.com">jokers.studio.arg@gmail.com</a></p></div></footer></body></html>
